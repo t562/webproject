@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICAG Shop - Official Merchandise</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Georgia, 'Times New Roman', serif
+        }
+        
+        body {
+            margin: 0;
+            background: #FFF8E7;
+            color: #222
+        }
+        
+        header {
+            background: #6B0F1A;
+            color: #fff;
+            padding: 20px 15px;
+            text-align: center;
+            border-bottom: 5px solid #C9A227
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+            letter-spacing: 1px
+        }
+        
+        header h1 span {
+            color: #C9A227
+        }
+        
+        header p {
+            margin: 6px 0 0;
+            font-size: 13px;
+            color: #F5D67A
+        }
+        
+        .topbar {
+            background: #fff;
+            padding: 12px;
+            text-align: center;
+            font-size: 13px;
+            border-bottom: 1px solid #E8D9A0
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 15px;
+            padding-bottom: 20px
+        }
+        
+        .branch-box {
+            background: #fff;
+            border: 2px solid #6B0F1A;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 20px
+        }
+        
+        .branch-box h2 {
+            margin: 0 0 5px;
+            color: #6B0F1A;
+            font-size: 18px
+        }
+        
+        .branch-box p {
+            margin: 0 0 12px;
+            font-size: 13px;
+            color: #666
+        }
+        
+        .branch-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+        
+        @media(min-width:600px) {
+            .branch-grid {
+                grid-template-columns: repeat(5, 1fr)
+            }
+        }
+        
+        .branch-btn {
+            padding: 13px 8px;
+            border: 2px solid #6B0F1A;
+            background: #FFF8E7;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #6B0F1A;
+            font-size: 13px
+        }
+        
+        .branch-btn small {
+            font-weight: normal;
+            color: #666
+        }
+        
+        .branch-btn.active {
+            background: #6B0F1A;
+            color: #fff
+        }
+        
+        .branch-btn.active small {
+            color: #F5D67A
+        }
+        
+        #branchMsg {
+            display: none;
+            margin-top: 12px;
+            background: #E8F5E9;
+            padding: 10px;
+            border-radius: 8px;
+            color: #2E7D32;
+            font-weight: bold;
+            font-size: 13px
+        }
+        
+        h2.sec {
+            color: #6B0F1A;
+            border-left: 5px solid #C9A227;
+            padding-left: 10px;
+            font-size: 20px;
+            margin: 25px 0 15px
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px
+        }
+        
+        @media(min-width:800px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr)
+            }
+        }
+        
+        .card {
+            background: #fff;
+            border: 1px solid #E8D9A0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08)
+        }
+        
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            background: #eee;
+            display: block
+        }
+        
+        .card-body {
+            padding: 12px
+        }
+        
+        .card-body h3 {
+            margin: 0;
+            color: #6B0F1A;
+            font-size: 15px
+        }
+        
+        .card-body p {
+            margin: 5px 0;
+            font-size: 12px;
+            color: #666
+        }
+        
+        .price {
+            color: #6B0F1A;
+            font-weight: bold;
+            font-size: 15px;
+            margin: 7px 0
+        }
+        
+        .price span {
+            font-size: 11px;
+            color: #888;
+            font-weight: normal
+        }
+        
+        label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #444;
+            display: block;
+            margin-top: 9px
+        }
+        
+        select,
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 4px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 13px;
+            background: #FFFDF5
+        }
+        
+        .add-btn {
+            width: 100%;
+            background: #6B0F1A;
+            color: #fff;
+            border: none;
+            padding: 11px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #C9A227;
+            color: #fff;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 20px;
+            margin-bottom: 5px
+        }
+        
+        .book-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px
+        }
+        
+        .book-tab {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #6B0F1A;
+            background: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #6B0F1A;
+            font-size: 13px
+        }
+        
+        .book-tab.active {
+            background: #6B0F1A;
+            color: #fff
+        }
+        
+        .book-box {
+            background: #fff;
+            border: 2px solid #C9A227;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px
+        }
+        
+        .book-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            background: #FFFDF5;
+            border: 1px solid #E8D9A0;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 10px
+        }
+        
+        .book-item img {
+            width: 60px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 5px;
+            background: #eee
+        }
+        
+        .book-info {
+            flex: 1
+        }
+        
+        .book-info b {
+            color: #6B0F1A;
+            font-size: 13px
+        }
+        
+        .book-info small {
+            color: #666;
+            display: block;
+            margin: 2px 0
+        }
+        
+        .book-row {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px
+        }
+        
+        .book-row select {
+            flex: 1;
+            padding: 8px;
+            font-size: 12px
+        }
+        
+        .book-row button {
+            background: #6B0F1A;
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap
+        }
+        
+        .pay-box {
+            background: #6B0F1A;
+            color: #fff;
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            margin: 25px 0;
+            border: 4px solid #C9A227
+        }
+        
+        .pay-box h2 {
+            margin: 0 0 5px;
+            color: #C9A227
+        }
+        
+        .pay-box p {
+            margin: 5px 0;
+            font-size: 13px;
+            color: #FFE9A0
+        }
+        
+        .pay-code {
+            background: #fff;
+            color: #6B0F1A;
+            font-size: 26px;
+            font-weight: bold;
+            padding: 12px;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 10px 0;
+            letter-spacing: 1px
+        }
+        
+        .pay-note {
+            background: #FFF8E7;
+            color: #6B0F1A;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 10px;
+            text-align: left
+        }
+        
+        .pay-places {
+            background: #fff;
+            color: #6B0F1A;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+            text-align: left;
+            font-size: 13px
+        }
+        
+        .pay-places b {
+            color: #6B0F1A
+        }
+        
+        footer {
+            background: #6B0F1A;
+            color: #fff;
+            text-align: center;
+            padding: 20px 15px;
+            border-top: 5px solid #C9A227
+        }
+        
+        footer h3 {
+            margin: 0;
+            color: #C9A227;
+            font-size: 20px
+        }
+        
+        footer p {
+            margin: 6px 0;
+            font-size: 13px
+        }
+        
+        footer a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold
+        }
+        
+        footer .gold {
+            color: #C9A227
+        }
+        
+        .cart-float {
+            position: fixed;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #6B0F1A;
+            color: #fff;
+            border: 3px solid #C9A227;
+            border-radius: 50px;
+            padding: 14px 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            font-weight: bold;
+            font-size: 14px
+        }
+        
+        .cart-float span {
+            background: #C9A227;
+            color: #6B0F1A;
+            border-radius: 50%;
+            padding: 2px 7px;
+            margin-left: 5px;
+            font-size: 12px
+        }
+        
+        .cart-panel {
+            position: fixed;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 300px;
+            max-width: 90vw;
+            background: #fff;
+            border: 2px solid #6B0F1A;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+            z-index: 101;
+            display: none;
+            overflow: hidden
+        }
+        
+        .cart-head {
+            background: #6B0F1A;
+            color: #fff;
+            padding: 12px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between
+        }
+        
+        .cart-head button {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer
+        }
+        
+        .cart-body {
+            padding: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-size: 13px
+        }
+        
+        .cart-footer {
+            padding: 12px;
+            border-top: 1px solid #eee
+        }
+        
+        .checkout {
+            width: 100%;
+            background: #C9A227;
+            color: #6B0F1A;
+            border: none;
+            padding: 13px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer
+        }
+        
+        .clear-btn {
+            width: 100%;
+            background: #eee;
+            border: none;
+            padding: 8px;
+            border-radius: 6px;
+            margin-top: 8px;
+            cursor: pointer
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>ICAG <span>SHOP</span></h1>
+        <p>INSTITUTE OF CHARTERED ACCOUNTANTS, GHANA • OFFICIAL MERCHANDISE</p>
+    </header>
+    <div class="topbar">📍 Select your Branch below • Order on WhatsApp • Pick up at your Branch</div>
+
+    <div class="container">
+
+        <div class="branch-box">
+            <h2>📍 Step 1: Select Your Outlet / Branch</h2>
+            <p>Where do you want to pick up / receive your order?</p>
+            <div class="branch-grid">
+                <button class="branch-btn" onclick="selectBranch(this,'Bookshop - Head Office (Accra)')">Bookshop - Head Office<br><small>Accra</small></button>
+                <button class="branch-btn" onclick="selectBranch(this,'Cape Coast')">Cape Coast<br><small>Branch</small></button>
+                <button class="branch-btn" onclick="selectBranch(this,'ICAG COLLEGE')">ICAG COLLEGE<br><small>East Legon</small></button>
+                <button class="branch-btn" onclick="selectBranch(this,'Kumasi')">Kumasi<br><small>Branch</small></button>
+                <button class="branch-btn" onclick="selectBranch(this,'Tamale')">Tamale<br><small>Branch</small></button>
+            </div>
+            <div id="branchMsg">✅ Selected Branch: <span id="branchName"></span></div>
+        </div>
+
+        <h2 class="sec">ICAG Cloths - GH₵75 Per Yard</h2>
+        <div class="grid">
+            <div class="card"><img src="anniversary-cloth.jpg">
+                <div class="card-body"><span class="badge">CLOTH</span>
+                    <h3>ICAG Anniversary Cloth</h3>
+                    <div class="price">GH₵75 <span>per Yard</span></div><label>How many yards?</label><select id="anniv-yards"><option value="1 Yard">1 Yard - GH₵75</option><option value="2 Yards">2 Yards - GH₵150</option><option value="3 Yards">3 Yards - GH₵225</option><option value="4 Yards">4 Yards - GH₵300</option><option value="5 Yards">5 Yards - GH₵375</option><option value="6 Yards">6 Yards - GH₵450</option><option value="10 Yards">10 Yards - GH₵750</option></select><label>Qty</label>
+                    <input
+                        type="number" id="anniv-qty" value="1" min="1"><button class="add-btn" onclick="addCloth('Anniversary Cloth',75,'anniv-yards','anniv-qty')">Add to Cart</button></div>
+            </div>
+            <div class="card"><img src="members-cloth.jpg">
+                <div class="card-body"><span class="badge">CLOTH</span>
+                    <h3>ICAG Members Cloth</h3>
+                    <div class="price">GH₵75 <span>per Yard</span></div><label>How many yards?</label><select id="members-yards"><option value="1 Yard">1 Yard - GH₵75</option><option value="2 Yards">2 Yards - GH₵150</option><option value="3 Yards">3 Yards - GH₵225</option><option value="4 Yards">4 Yards - GH₵300</option><option value="5 Yards">5 Yards - GH₵375</option><option value="6 Yards">6 Yards - GH₵450</option><option value="10 Yards">10 Yards - GH₵750</option></select><label>Qty</label>
+                    <input
+                        type="number" id="members-qty" value="1" min="1"><button class="add-btn" onclick="addCloth('Members Cloth',75,'members-yards','members-qty')">Add to Cart</button></div>
+            </div>
+            <div class="card"><img src="books.jpg" onerror="this.src='https://via.placeholder.com/400x300?text=ICAG+Books'">
+                <div class="card-body"><span class="badge">BOOKS - ALL 14</span>
+                    <h3>ICAG Books - New Syllabus</h3>
+                    <p>Scroll down for all 14 books with correct prices.</p>
+                    <div class="price">From GH₵250</div><button class="add-btn" onclick="document.getElementById('booksSection').scrollIntoView({behavior:'smooth'})">View All Books ↓</button></div>
+            </div>
+        </div>
+
+        <h2 class="sec" id="booksSection">📚 ICAG Books - New Syllabus</h2>
+        <p style="font-size:13px;color:#666;margin:-5px 0 12px">Please confirm availability before making payment. For each book choose <b>Study Text</b> OR <b>Question Bank (QB)</b>.</p>
+        <div class="book-tabs">
+            <button class="book-tab active" onclick="showLevel('L1',this)">Level 1<br><small>4 Books</small></button>
+            <button class="book-tab" onclick="showLevel('L2',this)">Level 2<br><small>6 Books</small></button>
+            <button class="book-tab" onclick="showLevel('L3',this)">Level 3<br><small>4 Books</small></button>
+        </div>
+        <div class="book-box" id="bookList"></div>
+
+        <h2 class="sec">Other Merchandise</h2>
+        <div class="grid">
+            <div class="card"><img src="members-polo.jpg">
+                <div class="card-body">
+                    <h3>Members Polo</h3>
+                    <div class="price">GH₵180</div><label>Size</label><select id="polo-size"><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select><label>Qty</label><input type="number" id="polo-qty" value="1" min="1">
+                    <button
+                        class="add-btn" onclick="addSimple('Members Polo',180,'polo-size','Size','polo-qty')">Add to Cart</button>
+                </div>
+            </div>
+            <div class="card"><img src="tshirt.jpg">
+                <div class="card-body">
+                    <h3>ICAG Member T-Shirt</h3>
+                    <div class="price">GH₵180</div><label>Size</label><select id="tshirt-size"><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select><label>Qty</label><input type="number" id="tshirt-qty" value="1" min="1">
+                    <button
+                        class="add-btn" onclick="addSimple('ICAG Member T-Shirt',180,'tshirt-size','Size','tshirt-qty')">Add to Cart</button>
+                </div>
+            </div>
+            <div class="card"><img src="fellow-tie.jpg">
+                <div class="card-body">
+                    <h3>Fellow Tie</h3>
+                    <div class="price">GH₵80</div><label>Qty</label><input type="number" id="fellowtie-qty" value="1" min="1"><button class="add-btn" onclick="addSimple('Fellow Tie',80,null,null,'fellowtie-qty')">Add to Cart</button></div>
+            </div>
+            <div class="card"><img src="members-tie.jpg">
+                <div class="card-body">
+                    <h3>Members Tie</h3>
+                    <div class="price">GH₵80</div><label>Qty</label><input type="number" id="memberstie-qty" value="1" min="1"><button class="add-btn" onclick="addSimple('Members Tie',80,null,null,'memberstie-qty')">Add to Cart</button></div>
+            </div>
+            <div class="card"><img src="members-scarf.jpg">
+                <div class="card-body">
+                    <h3>Members Scarf</h3>
+                    <div class="price">GH₵80</div><label>Qty</label><input type="number" id="scarf-qty" value="1" min="1"><button class="add-btn" onclick="addSimple('Members Scarf',80,null,null,'scarf-qty')">Add to Cart</button></div>
+            </div>
+            <div class="card"><img src="members-sticker.jpg">
+                <div class="card-body">
+                    <h3>Members Sticker</h3>
+                    <div class="price">GH₵20</div><label>Qty</label><input type="number" id="msticker-qty" value="1" min="1"><button class="add-btn" onclick="addSimple('Members Sticker',20,null,null,'msticker-qty')">Add to Cart</button></div>
+            </div>
+            <div class="card"><img src="fellow-sticker.jpg">
+                <div class="card-body">
+                    <h3>Fellow Sticker</h3>
+                    <div class="price">GH₵20</div><label>Qty</label><input type="number" id="fsticker-qty" value="1" min="1"><button class="add-btn" onclick="addSimple('Fellow Sticker',20,null,null,'fsticker-qty')">Add to Cart</button></div>
+            </div>
+            <div class="card"><img src="lapel-pins.jpg">
+                <div class="card-body">
+                    <h3>Lapel Pins</h3>
+                    <div class="price">GH₵60</div><label>Qty</label><input type="number" id="pin-qty" value="1" min="1"><button class="add-btn" onclick="addSimple('Lapel Pins',60,null,null,'pin-qty')">Add to Cart</button></div>
+            </div>
+            <div class="card"><img src="cufflinks.jpg">
+                <div class="card-body">
+                    <h3>Cufflinks</h3>
+                    <div class="price">GH₵60</div><label>Qty</label><input type="number" id="cuff-qty" value="1" min="1"><button class="add-btn" onclick="addSimple('Cufflinks',60,null,null,'cuff-qty')">Add to Cart</button></div>
+            </div>
+        </div>
+
+        <div class="pay-box">
+            <h2>💳 MODE OF PAYMENT</h2>
+            <p>PAYMENT METHOD: MOBILE MONEY (ALL NETWORKS)</p>
+            <p style="font-size:16px;font-weight:bold">PLEASE CONFIRM AVAILABILITY OF ITEMS<br>BEFORE MAKING PAYMENT</p>
+            <div class="pay-code">DIAL *725*8446#</div>
+            <p>AND FOLLOW THE PROMPTS</p>
+            <div class="pay-places">
+                <b>👉 When you dial, CHOOSE YOUR PLACE:</b><br><br> • If you are in <b>Kumasi</b> → Choose <b>Kumasi</b><br> • If you are in <b>Accra</b> → Choose <b>Accra / Head Office</b><br> • If you are in <b>Cape Coast</b> → Choose <b>Cape Coast</b><br>                • If you are in <b>Tamale</b> → Choose <b>Tamale</b><br> • If you are in <b>ICAG College</b> → Choose <b>ICAG College</b><br><br> Choose the same branch you selected for your order.
+            </div>
+            <div class="pay-note">⚠️ Please confirm availability on WhatsApp (0530 077 163) before you pay. Send your order first, we confirm, then you pay.</div>
+        </div>
+
+    </div>
+
+    <footer>
+        <h3>ICAG 2026</h3>
+        <p>Institute of Chartered Accountants, Ghana</p>
+        <p>📍 Bookshop - Head Office (Accra) • Cape Coast • ICAG College • Kumasi • Tamale</p>
+        <p>📱 WhatsApp: <a href="https://wa.me/233530077163">0530 077 163 - Click to Chat</a></p>
+        <p>📞 Call / WhatsApp: 0530 077 163</p>
+        <p class="gold">© 2026 ICAG Bookshop - Manuals & Souvenirs. All Rights Reserved.</p>
+    </footer>
+
+    <div class="cart-float" onclick="toggleCart()">🛒 Cart <span id="cartCount">0</span></div>
+    <div class="cart-panel" id="cartPanel">
+        <div class="cart-head"><span>🛒 Your Cart</span><button onclick="toggleCart()">✕</button></div>
+        <div class="cart-body" id="cartBody">Cart is empty.<br>Select your Branch first, then add products.</div>
+        <div class="cart-footer">
+            <div id="cartTotal" style="font-weight:bold;margin-bottom:10px;color:#6B0F1A">Branch: Not selected<br>Total: GH₵ 0</div><button class="checkout" onclick="checkout()">Order on WhatsApp →</button><button class="clear-btn" onclick="clearCart()">Clear Cart</button></div>
+    </div>
+
+    <script>
+        let selectedBranch = "";
+        let cart = [];
+        let total = 0;
+        const BOOKS = {
+            L1: [{
+                n: "1.1 Financial Accounting",
+                st: 300,
+                qb: 150
+            }, {
+                n: "1.2 Business Mgt. & Info Systems",
+                st: 300,
+                qb: 150
+            }, {
+                n: "1.3 Business & Corporate Law",
+                st: 300,
+                qb: 150
+            }, {
+                n: "1.4 Intro to Cost Mgt Accounting",
+                st: 300,
+                qb: 150
+            }],
+            L2: [{
+                n: "2.1 Financial Reporting",
+                st: 370,
+                qb: 170
+            }, {
+                n: "2.2 Management Accounting",
+                st: 350,
+                qb: 170
+            }, {
+                n: "2.3 Audit & Assurance",
+                st: 350,
+                qb: 170
+            }, {
+                n: "2.4 Financial Management",
+                st: 350,
+                qb: 170
+            }, {
+                n: "2.5 Public Sec. Accounting & Fin",
+                st: 350,
+                qb: 170
+            }, {
+                n: "2.6 Principles of Taxation",
+                st: 250,
+                qb: 0
+            }],
+            L3: [{
+                n: "3.1 Corporate Reporting",
+                st: 400,
+                qb: 200
+            }, {
+                n: "3.2 Adv. Audit & Assurance",
+                st: 380,
+                qb: 180
+            }, {
+                n: "3.3 Advance Taxation",
+                st: 270,
+                qb: 0
+            }, {
+                n: "3.4 Strategic Case Study",
+                st: 380,
+                qb: 180
+            }]
+        };
+
+        function showLevel(level, btn) {
+            document.querySelectorAll('.book-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            let html = "";
+            BOOKS[level].forEach((b, i) => {
+                        let id = level + "-" + i;
+                        let qbOpt = b.qb > 0 ? `<option value="QB">QB - GH₵${b.qb}</option>` : `<option value="NO-QB" disabled>QB - Not Available</option>`;
+                        html += `<div class="book-item"><img src="books.jpg" onerror="this.src='https://via.placeholder.com/100x130?text=ICAG'"><div class="book-info"><b>${b.n}</b><small>Study Text GH₵${b.st} ${b.qb>0?`• QB GH₵${b.qb} • Total GH₵${b.st+b.qb}`:`• QB Not Available`}</small><div class="book-row"><select id="type-${id}"><option value="Study Text">Study Text - GH₵${b.st}</option>${qbOpt}</select><select id="qty-${id}" style="flex:0 0 65px"><option value="1">Qty 1</option><option value="2">Qty 2</option><option value="3">Qty 3</option></select><button onclick="addOneBook('${b.n}','${id}',${b.st},${b.qb})">Add +</button></div></div></div>`; }); document.getElementById('bookList').innerHTML=html; }
+showLevel('L1');
+function selectBranch(btn,name){ document.querySelectorAll('.branch-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); selectedBranch=name; document.getElementById('branchMsg').style.display='block'; document.getElementById('branchName').innerText=name; updateCart(); }
+function toggleCart(){ let p=document.getElementById('cartPanel'); p.style.display=p.style.display==='block'?'none':'block'; }
+function updateCart(){ document.getElementById('cartCount').innerText=cart.length; if(cart.length===0){ document.getElementById('cartBody').innerHTML="Cart is empty.<br>Select your Branch first, then add products."; } else { let h=""; cart.forEach((c,i)=>{ h+=(i+1)+". "+c+"<br><br>"; }); document.getElementById('cartBody').innerHTML=h; } document.getElementById('cartTotal').innerHTML="Branch: "+(selectedBranch||"Not selected")+"<br>Total: GH₵ "+total; }
+function clearCart(){ cart=[]; total=0; updateCart(); }
+function addCloth(name,pp,yardId,qtyId){ let yt=document.getElementById(yardId).value; let yn=parseInt(yt); let q=parseInt(document.getElementById(qtyId).value)||1; let pr=pp*yn*q; cart.push(name+" - "+yt+" x "+q+" = GH₵ "+pr); total+=pr; updateCart(); alert(name+" ("+yt+") added!"); }
+function addOneBook(subject,id,st,qb){ let type=document.getElementById('type-'+id).value; if(type==="NO-QB"){ alert("QB not available for this subject. Please choose Study Text."); return; } let qty=parseInt(document.getElementById('qty-'+id).value)||1; let price=type==="Study Text"?st:qb; let tp=price*qty; cart.push("Book - "+subject+" - "+type+" x "+qty+" = GH₵ "+tp); total+=tp; updateCart(); alert(subject+" - "+type+" added!"); }
+function addSimple(name,price,optId,optLabel,qtyId){ let q=parseInt(document.getElementById(qtyId).value)||1; let opt=optId?" ("+optLabel+": "+document.getElementById(optId).value+")":""; let tp=price*q; cart.push(name+opt+" x "+q+" = GH₵ "+tp); total+=tp; updateCart(); alert(name+" added!"); }
+function checkout(){ if(!selectedBranch){ alert("Please select your Branch first! Accra, Kumasi, Cape Coast, ICAG College or Tamale."); window.scrollTo({top:0,behavior:'smooth'}); return; } if(cart.length===0){ alert("Your cart is empty. Add a product first."); return; } let msg="Hello ICAG Shop!%0A%0A*NEW ORDER*%0A%0A*Branch / Outlet:* "+encodeURIComponent(selectedBranch)+"%0A%0A"; cart.forEach((c,i)=>{ msg+=(i+1)+". "+encodeURIComponent(c)+"%0A"; }); msg+="%0A*TOTAL: GH₵ "+total+"*%0A%0A*Payment:* I will pay via *725*8446# and I will choose "+encodeURIComponent(selectedBranch)+" as my place.%0A%0APlease confirm availability before I pay. Thank you!"; window.open("https://wa.me/233530077163?text="+msg,"_blank"); }
+    </script>
+</body>
+
+</html>
